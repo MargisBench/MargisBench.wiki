@@ -103,7 +103,7 @@ When the framework starts, `PlatformContext.__init__()` calls `pickAPlatform()`,
 
 ### 1. Register the Platform Name
 
-**File:** [`ConfigurationModule/ConfigFiles/supported_devices_library.json`](../blob/main/MargisBench/blob/ConfigurationModule/ConfigFiles/supported_devices_library.json)
+**File:** [`ConfigurationModule/ConfigFiles/supported_devices_library.json`](../blob/main/ConfigurationModule/ConfigFiles/supported_devices_library.json)
 
 This is the **source of truth** for which platforms exist. The `pickAPlatform()` utility reads this file to populate the interactive selection prompt. Add your platform's identifier string to the `"devices"` array:
 
@@ -119,7 +119,7 @@ This is the **source of truth** for which platforms exist. The `pickAPlatform()`
 
 ### 2. Declare Supported Optimizations
 
-**File:** [`ConfigurationModule/ConfigFiles/supported_optimizations.json`](../blob/main/MargisBench/blob/ConfigurationModule/ConfigFiles/supported_optimizations.json)
+**File:** [`ConfigurationModule/ConfigFiles/supported_optimizations.json`](../blob/main/ConfigurationModule/ConfigFiles/supported_optimizations.json)
 
 Add a key for your platform listing which optimizations it supports (`Quantization`, `Pruning`, `Distillation`):
 
