@@ -56,7 +56,7 @@ The framework separates the logic between the **Host Device** (where the configu
 13. **[[Converters]]** - *Model compilation (TFLite, HEF) and calibration.*
 14. **[[ModelData]]** - *Storage for Datasets, Weights, and ONNX files.*
 15. **[[Utils Functions]]** - *Helper utilities for system and model tasks.*
-16. **[[Command Line Interface]] - *Command Line Interface for MargisBench*
+16. **[[Command Line Interface]]** - *Command Line Interface for MargisBench*
 
 ### Extensibility and Possible Problems
 17. **[[Extend MargisBench]]** - *A comprehensive guide to extend MargisBench.*
