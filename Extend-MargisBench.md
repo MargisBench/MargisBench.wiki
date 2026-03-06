@@ -427,6 +427,7 @@ The `initialize_project.sh` script auto-generates `PackageDownloadModule/require
 | ✏️ **Edit** | `PlatformInitializers/initializer.py` |
 | ✏️ **Edit** | `Runner/runner.py` |
 | ✏️ **Edit** | `PackageDownloadModule/packageDownloadManager.py` |
+| ✏️ **Edit** | `PackageDownloadModule/requirementsFileDirectory/.installed.json` |
 | ✏️ **Edit** | `Utils/calculateStats.py` |
 | ✏️ **Edit** | `Utils/plotter.py` |
 | 🆕 **Create** | `ConfigurationModule/ConfigFiles/configSchemeMyNewPlatform.json` |
