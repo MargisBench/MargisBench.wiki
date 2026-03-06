@@ -258,6 +258,10 @@ These fields are automatically added during configuration validation:
 
 ---
 
+
+>[!NOTE]
+>To learn more about Framework extensibility check [[Extend MargisBench]] page.
+
 ## Supporting Configuration Files
 
 ### 1. **`models_library.json`**
