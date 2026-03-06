@@ -318,7 +318,7 @@ Moreover, in order to keep track if the required packages are already installed 
 
 ```
 
-As anticipated, this file aims to keep track of requirements installation's stare for each platform.
+As anticipated, this file aims to keep track of requirements installation's state for each platform.
 
 ---
 
