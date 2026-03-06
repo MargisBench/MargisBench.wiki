@@ -4,7 +4,7 @@ The **BenchmarkingFactory** is the core orchestration layer of the **MargisBench
 
 ## Directory Structure
 
-The module is located in `BenchmarkingFactory/` and contains the following key components:
+The module is located in [`BenchmarkingFactory/`](../blob/main/BenchmarkingFactory) and contains the following key components:
 
 *   **`doe.py`**: The main manager for running experiments (Design of Experiments).
 *   **`aiModel.py`**: A wrapper class for PyTorch/ONNX models.
