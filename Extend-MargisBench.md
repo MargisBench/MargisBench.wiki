@@ -78,7 +78,7 @@ As long as these elements are consistent, MargisBench handles the rest, automati
 
 # Adding a New Hardware Platform Support
 
-This guide walks you through every piece of the MargisBench framework that must be touched to add support for a new hardware platform. The framework uses the **Strategy Pattern** extensively: a central orchestrator ([`PlatformContext`](../blob/PlatformContext/platform_context.py)) selects and composes a set of platform-specific strategy objects at runtime based on the user's hardware choice.
+This guide walks you through every piece of the MargisBench framework that must be touched to add support for a new hardware platform. The framework uses the **Strategy Pattern** extensively: a central orchestrator ([`PlatformContext`](../blob/main/PlatformContext/platform_context.py)) selects and composes a set of platform-specific strategy objects at runtime based on the user's hardware choice.
 
 > **Existing platforms** (for reference): `generic`, `coral`, `fusion_844_ai`
 
