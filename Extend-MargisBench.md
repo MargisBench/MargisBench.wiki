@@ -304,6 +304,22 @@ PackageDownloadModule/requirementsFileDirectory/MyNewPlatform/my_new_platform.tx
 
 List in that file any Python packages that need to be pip-installed for your platform that are not already in the base `setup.py`/`requirements.txt`.
 
+If other virtual environments are needed, the requirements should be listed in dedicated _requirements file_ in the dedicated target platform folder. 
+
+Moreover, in order to keep track if the required packages are already installed for a new platform, `PackageDownloadModule/requirementsFileDirectory/.installed.json` should be updated in the following way:
+
+```json
+{
+    "generic": false,
+    "coral": false,
+    "fusion_844_ai": false,
+    "my_new_platform": false
+}
+
+```
+
+As anticipated, this file aims to keep track of requirements installation's stare for each platform.
+
 ---
 
 ### 8. Implement `CalculateStats` — Strategy: Statistics Calculation
