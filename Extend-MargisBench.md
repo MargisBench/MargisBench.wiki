@@ -103,7 +103,7 @@ When the framework starts, `PlatformContext.__init__()` calls `pickAPlatform()`,
 
 ### 1. Register the Platform Name
 
-**File:** [`ConfigurationModule/ConfigFiles/supported_devices_library.json`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/ConfigurationModule/ConfigFiles/supported_devices_library.json)
+**File:** [`ConfigurationModule/ConfigFiles/supported_devices_library.json`](../blob/main/MargisBench/blob/ConfigurationModule/ConfigFiles/supported_devices_library.json)
 
 This is the **source of truth** for which platforms exist. The `pickAPlatform()` utility reads this file to populate the interactive selection prompt. Add your platform's identifier string to the `"devices"` array:
 
@@ -119,7 +119,7 @@ This is the **source of truth** for which platforms exist. The `pickAPlatform()`
 
 ### 2. Declare Supported Optimizations
 
-**File:** [`ConfigurationModule/ConfigFiles/supported_optimizations.json`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/ConfigurationModule/ConfigFiles/supported_optimizations.json)
+**File:** [`ConfigurationModule/ConfigFiles/supported_optimizations.json`](../blob/main/MargisBench/blob/ConfigurationModule/ConfigFiles/supported_optimizations.json)
 
 Add a key for your platform listing which optimizations it supports (`Quantization`, `Pruning`, `Distillation`):
 
@@ -138,7 +138,7 @@ This file is read by `ConfigManager._checkOptimizations()` to validate that the 
 
 ### 3. Add a Configuration JSON Schema
 
-**Directory:** `ConfigurationModule/ConfigFiles/`
+**Directory:** [`ConfigurationModule/ConfigFiles/`](../blob/main/ConfigurationModule/ConfigFiles/)
 
 Each `ConfigManager` subclass loads a platform-specific JSON schema to validate the user's configuration file. Create a new schema file:
 
@@ -152,7 +152,7 @@ Model it after the existing schemas (e.g., `configSchemeGeneric.json` or `config
 
 ### 4. Implement `ConfigManager` — Strategy: Configuration
 
-**File:** [`ConfigurationModule/configurationManager.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/ConfigurationModule/configurationManager.py)
+**File:** [`ConfigurationModule/configurationManager.py`](../blob/main/ConfigurationModule/configurationManager.py)
 
 Create a new concrete subclass of `ConfigManager` (ABC). The only abstract method to implement is `_checkOptimizations()`, which validates the optimization block in the user's config file for your platform's constraints.
 
@@ -180,7 +180,7 @@ class ConfigManagerMyNewPlatform(ConfigManager):
 
 ### 5. Implement `Initializers` — Strategy: Platform Setup & Model Conversion
 
-**File:** [`PlatformInitializers/initializer.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/PlatformInitializers/initializer.py)
+**File:** [`PlatformInitializers/initializer.py`](../blob/main/PlatformInitializers/initializer.py)
 
 Create a concrete subclass of `Initializers` (ABC). You must implement all three abstract methods:
 
@@ -223,7 +223,7 @@ If your platform needs conversion scripts (like Coral's `CoralConverter` or Fusi
 
 ### 6. Implement `RunnerModule` — Strategy: Inference Execution
 
-**File:** [`Runner/runner.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/Runner/runner.py)
+**File:** [`Runner/runner.py`](../blob/main/Runner/runner.py)
 
 Create a concrete subclass of `RunnerModule` (ABC). The single abstract method `_runInference()` is where the actual inference loop runs.
 
@@ -268,7 +268,7 @@ The returned dictionary is consumed by the DoE (Design of Experiment) engine and
 
 ### 7. Implement `PackageDownloadManager` — Strategy: Dependency Management
 
-**File:** [`PackageDownloadModule/packageDownloadManager.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/PackageDownloadModule/packageDownloadManager.py)
+**File:** [`PackageDownloadModule/packageDownloadManager.py`](../blob/main/PackageDownloadModule/packageDownloadManager.py)
 
 Create a concrete subclass of `PackageDownloadManager` (ABC). You must implement:
 
@@ -304,27 +304,12 @@ PackageDownloadModule/requirementsFileDirectory/MyNewPlatform/my_new_platform.tx
 
 List in that file any Python packages that need to be pip-installed for your platform that are not already in the base `setup.py`/`requirements.txt`.
 
-If other virtual environments are needed, the requirements should be listed in dedicated _requirements file_ in the dedicated target platform folder. 
-
-Moreover, in order to keep track if the required packages are already installed for a new platform, `PackageDownloadModule/requirementsFileDirectory/.installed.json` should be updated in the following way:
-
-```json
-{
-    "generic": false,
-    "coral": false,
-    "fusion_844_ai": false,
-    "my_new_platform": false
-}
-
-```
-
-As anticipated, this file aims to keep track of requirements installation's state for each platform.
-
+If other virtual environments are needed, the requirements should be listed in dedicated _requirements file_ in the dedicated target platform folder.
 ---
 
 ### 8. Implement `CalculateStats` — Strategy: Statistics Calculation
 
-**File:** [`Utils/calculateStats.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/Utils/calculateStats.py)
+**File:** [`Utils/calculateStats.py`](../blob/main/Utils/calculateStats.py)
 
 Create a concrete subclass of `CalculateStats` (ABC). Implement the single static/class method `calculateStats()` with the signature and return dictionary format appropriate for your platform's runtime output.
 
@@ -350,7 +335,7 @@ class CalculateStatsMyNewPlatform(CalculateStats):
 
 ### 9. Implement `Plotter` — Strategy: Results Visualization
 
-**File:** [`Utils/plotter.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/Utils/plotter.py)
+**File:** [`Utils/plotter.py`](../blob/main/Utils/plotter.py)
 
 Create a concrete subclass of `Plotter` (ABC). The two abstract methods to implement are:
 
@@ -381,7 +366,7 @@ The base class `Plotter` already provides default implementations for `accuracy_
 
 ### 10. Wire Everything in `PlatformContext`
 
-**File:** [`PlatformContext/platform_context.py`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/PlatformContext/platform_context.py)
+**File:** [`PlatformContext/platform_context.py`](../blob/main/PlatformContext/platform_context.py)
 
 This is the **central wiring point**. Add a new `case` to the `match self.__platform:` block in `PlatformContext.__init__()`:
 
@@ -410,7 +395,7 @@ case "my_new_platform":
 
 ### 11. Update the `.installed.json` Initialization Script
 
-**File:** [`initialize_project.sh`](https://github.com/Salvr28/MargisBench/blob/3e55026ef65b6f648df94a5581e0259eb2bd5375/initialize_project.sh)
+**File:** [`initialize_project.sh`](../blob/main/initialize_project.sh)
 
 The `initialize_project.sh` script auto-generates `PackageDownloadModule/requirementsFileDirectory/.installed.json` by reading the platform list from `supported_devices_library.json`. Since you already updated that file in **Step 1**, re-running `initialize_project.sh` will automatically add your new platform key (set to `false`) to `.installed.json`. No manual edits are needed — just re-run the script.
 
@@ -427,7 +412,6 @@ The `initialize_project.sh` script auto-generates `PackageDownloadModule/require
 | ✏️ **Edit** | `PlatformInitializers/initializer.py` |
 | ✏️ **Edit** | `Runner/runner.py` |
 | ✏️ **Edit** | `PackageDownloadModule/packageDownloadManager.py` |
-| ✏️ **Edit** | `PackageDownloadModule/requirementsFileDirectory/.installed.json` |
 | ✏️ **Edit** | `Utils/calculateStats.py` |
 | ✏️ **Edit** | `Utils/plotter.py` |
 | 🆕 **Create** | `ConfigurationModule/ConfigFiles/configSchemeMyNewPlatform.json` |
