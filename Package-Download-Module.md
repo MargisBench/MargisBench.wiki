@@ -1,4 +1,4 @@
-**File:** [`PackageDownloadManager/packageDownloadManager.py`](../blob/main/PackageDownloadManager/packageDownloadManager.py)
+**File:** [`PackageDownloadManager/packageDownloadManager.py`](../blob/main/PackageDownloadModule/packageDownloadManager.py)
 
 The `PackageDownloadManager` module serves as the **Dependency Resolver** for the framework.
 
